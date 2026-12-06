@@ -90,5 +90,14 @@ public class GlobalExceptionHandler {
 		
 		return new ResponseEntity<ResponseStructure<String>>(rs,HttpStatus.NOT_FOUND);
 	}
+	@ExceptionHandler(RuntimeException.class)
+	public ResponseEntity<ResponseStructure<String>> handleRuntimeException(Exception ex){
+		ResponseStructure<String> rs = new ResponseStructure<String>();
+		rs.setStatuscode(HttpStatus.NOT_FOUND.value());
+		rs.setMessage(ex.getMessage());
+		rs.setData("");
+		
+		return new ResponseEntity<ResponseStructure<String>>(rs,HttpStatus.FORBIDDEN);
+	}
 
 }
