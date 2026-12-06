@@ -1,7 +1,13 @@
 package com.alpha.theaterService.exception;
 
+import java.util.HashMap;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -14,7 +20,7 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ResponseStructure<String>> handleTheaterAlreadyExistWithContactException(){
 		ResponseStructure<String> rs = new ResponseStructure<String>();
 		rs.setStatuscode(HttpStatus.CONFLICT.value());
-		rs.setMessage("Theater is Already Exist...");
+		rs.setMessage("Theater is Already Exist With This Phone Number...");
 		rs.setData("");
 		
 		return new ResponseEntity<ResponseStructure<String>>(rs,HttpStatus.CONFLICT);
@@ -23,7 +29,7 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ResponseStructure<String>> handleTheaterNotExist(){
 		ResponseStructure<String> rs = new ResponseStructure<String>();
 		rs.setStatuscode(HttpStatus.NOT_FOUND.value());
-		rs.setMessage("Theater is not  Exist...");
+		rs.setMessage("Theater does not  Exist...");
 		rs.setData("");
 		
 		return new ResponseEntity<ResponseStructure<String>>(rs,HttpStatus.NOT_FOUND);
@@ -99,5 +105,27 @@ public class GlobalExceptionHandler {
 		
 		return new ResponseEntity<ResponseStructure<String>>(rs,HttpStatus.FORBIDDEN);
 	}
+	 @ExceptionHandler(MethodArgumentNotValidException.class)
+	    public ResponseEntity<ResponseStructure<HashMap<String, String>>> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
+
+	        ResponseStructure<HashMap<String, String>> response = new ResponseStructure<>();
+
+	        response.setStatuscode(HttpStatus.BAD_REQUEST.value());
+	        response.setMessage("DATA VAlIDATION FAILED"+ex.getErrorCount());
+	        List<ObjectError> objectErrors=ex.getAllErrors();
+	        HashMap<String, String> data=new HashMap<String, String>();
+	        
+	        for (ObjectError objectError : objectErrors) {
+	        	FieldError fieldError=(FieldError) objectError;
+	        	data.put(fieldError.getField(), objectError.getDefaultMessage());
+	        	
+	        	
+				
+			}
+	        response.setData(data);
+	        
+
+	        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+	    }
 
 }

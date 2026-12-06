@@ -120,7 +120,7 @@ public class Theaterservice {
 				ResponseStructure<Theater> rs = new ResponseStructure<Theater>();
 				rs.setStatuscode(HttpStatus.OK.value());
 		        rs.setMessage("MOVIE DELETED SUCCESSFULLY");
-		        rs.setData(null);
+		        rs.setData(theater);
 
 		        return new ResponseEntity<>(rs, HttpStatus.OK);
 			}
