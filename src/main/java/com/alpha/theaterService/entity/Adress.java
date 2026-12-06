@@ -13,7 +13,7 @@ import jakarta.validation.constraints.Size;
 public class Adress {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     @NotBlank(message = "Street is required")
